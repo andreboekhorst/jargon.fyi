@@ -1,42 +1,31 @@
-# sv
+# jargon.fyi
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A SvelteKit static site that renders a glossary from CSV. Built with `adapter-static` so it can be hosted on any static host — including GitHub Pages.
 
-## Creating a project
+## Fork and deploy your own glossary
 
-If you're seeing this, you've probably already done this step. Congrats!
+1. **Fork this repo** on GitHub.
+2. **Edit the CSV** at [src/lib/data/fashion-tech.csv](src/lib/data/fashion-tech.csv). Each row is one glossary entry. You can also rename the section by editing [src/lib/data/sections.json](src/lib/data/sections.json) and the `SECTION` constant in [src/routes/+layout.server.ts](src/routes/+layout.server.ts) and [src/routes/[slug]/+page.server.ts](src/routes/[slug]/+page.server.ts).
+3. **Enable GitHub Pages**: in your fork, go to **Settings → Pages → Build and deployment → Source** and pick **GitHub Actions**.
+4. **Push to `master`** (or run the workflow manually). The [deploy workflow](.github/workflows/deploy.yml) builds the site and publishes it to `https://<your-user>.github.io/<your-repo>/`.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+The workflow auto-derives the base path and site URL from the repo name, so forks work without any config changes.
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.15.1 create --template minimal --types ts --no-install .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Local development
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev
 ```
 
-## Building
-
-To create a production version of your app:
+## Local build
 
 ```sh
-npm run build
+pnpm build            # builds for local root (/)
+pnpm preview          # serves the build
+
+# simulate a GitHub Pages project build:
+BASE_PATH=/my-repo PUBLIC_SITE_URL=https://example.github.io/my-repo pnpm build
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The build output lives in `build/`.

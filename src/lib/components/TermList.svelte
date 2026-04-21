@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { GlossaryEntry } from '$lib/data/types.js';
 	import { sortedGlossary } from '$lib/data/helpers.js';
 
@@ -16,7 +17,7 @@
 		{/if}
 		<div>
 			<a
-				href="/{item.slug}"
+				href={resolve('/[slug]', { slug: item.slug })}
 				class="{item.type} {item.acronym ? 'abbreviation' : ''}"
 			>
 				{item.acronym || item.term}

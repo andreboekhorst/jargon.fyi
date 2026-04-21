@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { SITE_URL, SITE_NAME } from '$lib/config.js';
+
 	let {
 		filters,
 		active = $bindable()
@@ -41,6 +43,6 @@
 		{/each}
 	</div>
 	<div class="rightSide">
-		<a href="https://www.jargon.fyi" target="new">by jargon.fyi</a>
+		<a href={SITE_URL} target="new">by {SITE_NAME}</a>
 	</div>
 </div>

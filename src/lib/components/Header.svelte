@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { asset, resolve } from '$app/paths';
 	import Fuse from 'fuse.js';
 	import type { GlossaryEntry } from '$lib/data/types.js';
 
@@ -47,7 +48,7 @@
 
 	function onSearchClick(term: GlossaryEntry) {
 		searchQuery = '';
-		goto(`/${term.slug}`);
+		goto(resolve('/[slug]', { slug: term.slug }));
 		searchInput?.blur();
 	}
 
@@ -92,11 +93,11 @@
 			<div class="buttons">
 				{#if !(searchActive || searchQuery.length > 0)}
 					<a href="" class="btnSearch" onclick={(e) => setSearch(e, true)}>
-						<img src="/search.svg" alt="Search" />
+						<img src={asset('/search.svg')} alt="Search" />
 					</a>
 				{:else}
 					<a href="" class="btnClose" onclick={(e) => setSearch(e, false)}>
-						<img src="/x.svg" alt="Close" />
+						<img src={asset('/x.svg')} alt="Close" />
 					</a>
 				{/if}
 			</div>

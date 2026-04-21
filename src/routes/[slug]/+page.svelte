@@ -3,6 +3,8 @@
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
 	import TermList from '$lib/components/TermList.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import { resolve } from '$app/paths';
+	import { SITE_URL, SITE_NAME } from '$lib/config.js';
 	import type { PageData } from './$types.js';
 	import slugify from '@sindresorhus/slugify';
 
@@ -24,7 +26,7 @@
 			firstParagraph.slice(0, 160)
 		).trim()
 	);
-	let canonicalUrl = $derived(`https://jargon.fyi/${entry.slug}`);
+	let canonicalUrl = $derived(`${SITE_URL}/${entry.slug}`);
 
 	let relatedTerms = $derived(
 		entry.related
@@ -41,12 +43,12 @@
 	<meta property="og:description" content={metaDescription} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={canonicalUrl} />
-	<meta property="og:image" content="https://jargon.fyi/icon.png" />
+	<meta property="og:image" content="{SITE_URL}/icon.png" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="{entry.term} | Fashion-Tech Glossary" />
 	<meta name="twitter:description" content={metaDescription} />
-	<meta name="twitter:image" content="https://jargon.fyi/icon.png" />
-	<meta name="author" content="jargon.fyi" />
+	<meta name="twitter:image" content="{SITE_URL}/icon.png" />
+	<meta name="author" content={SITE_NAME} />
 	<link rel="canonical" href={canonicalUrl} />
 </svelte:head>
 
@@ -60,7 +62,7 @@
 			<div class="singleTerm">
 				<div class="side">
 					<strong class="backBtn">
-						<a href="/">view all</a><br />
+						<a href={resolve('/')}>view all</a><br />
 					</strong>
 					<ul>
 					{#if relatedTerms.length > 0}
@@ -68,7 +70,7 @@
 					{/if}
 					{#each relatedTerms as item}
 						<li>
-							<a href="/{slugify(item, { lowercase: true })}">{item}</a>
+							<a href={resolve('/[slug]', { slug: slugify(item, { lowercase: true }) })}>{item}</a>
 						</li>
 					{/each}
 					</ul>

@@ -1,9 +1,10 @@
 import { getSectionTerms } from '$lib/server/terms.js';
+import { SITE_URL } from '$lib/config.js';
 import type { RequestHandler } from './$types.js';
 
 export const prerender = true;
 
-const SITE = 'https://jargon.fyi';
+const SITE = SITE_URL;
 const SECTION = 'fashion-tech';
 
 export const GET: RequestHandler = async ({ setHeaders }) => {
